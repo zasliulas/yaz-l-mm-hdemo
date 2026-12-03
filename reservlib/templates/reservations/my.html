@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}<h2>Rezervasyonlarım</h2>
+<div class="card">Son 30 gündeki gelmeme sayınız: <strong>{{ no_shows }}</strong>
+{% if until %}<p class="taken">{{ until|date:"d.m.Y H:i" }} tarihine kadar rezervasyon yapamazsınız.</p>{% endif %}</div>
+{% for x in rows %}{% with r=x.r %}<div class="card"><strong>{{ r.room.name }}</strong> · {{ r.date|date:"d.m.Y" }} {{ r.start_hour }}:00 ({{ r.duration }} saat)
+<br>Durum: {{ r.get_status_display }}
+{% if x.can_checkin %}<form method="post" action="{% url 'checkin' r.pk %}">{% csrf_token %}<input name="code" placeholder="Oda kodu" required><button>Check-in</button></form>{% endif %}
+{% if x.can_cancel %}<form method="post" action="{% url 'cancel' r.pk %}">{% csrf_token %}<button class="danger">İptal et</button></form>{% endif %}
+</div>{% endwith %}{% empty %}<p>Rezervasyonunuz yok.</p>{% endfor %}{% endblock %}

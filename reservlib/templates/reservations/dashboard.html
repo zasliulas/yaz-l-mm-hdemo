@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}<h2>Anlık doluluk</h2>
+<div class="card"><strong>{{ room_count }} odadan {{ busy_count }}'ü dolu</strong></div>
+{% for s in status %}<div class="card"><strong>{{ s.room.name }}</strong> —
+{% if s.cur %}<span class="taken">Dolu</span> (kalan {{ s.cur.left }} dk, {{ s.cur.r.get_status_display }})
+{% else %}<span class="free">Boş</span>{% endif %}</div>{% endfor %}
+
+<h3>Günlük döküm</h3>
+<form method="get"><input type="date" name="date" value="{{ day|date:'Y-m-d' }}" onchange="this.form.submit()"></form>
+{% for row in day_rows %}<div class="card"><strong>{{ row.room.name }}</strong>
+{% for r in row.items %}<div class="slot"><span>{{ r.start_hour }}:00 ({{ r.duration }} sa) · {{ r.user.username }}</span><span>{{ r.get_status_display }}</span></div>
+{% empty %}<p class="past">Rezervasyon yok.</p>{% endfor %}</div>{% endfor %}
+
+<h3>Kısıtlaması süren öğrenciler</h3>
+{% for x in restricted %}<div class="card">{{ x.user.username }} — bitiş: {{ x.until|date:"d.m.Y H:i" }}</div>{% empty %}<p>Yok.</p>{% endfor %}
+
+<h3>Gelmeyenler (son 30 gün)</h3>
+{% for r in no_shows %}<div class="card">{{ r.user.username }} · {{ r.room.name }} · {{ r.date|date:"d.m.Y" }} {{ r.start_hour }}:00</div>
+{% empty %}<p>Yok.</p>{% endfor %}{% endblock %}

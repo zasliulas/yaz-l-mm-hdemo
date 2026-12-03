@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}
+<h2>{{ room.name }}</h2>
+<form method="get"><select name="date" onchange="this.form.submit()">
+{% for d in days %}<option value="{{ d|date:'Y-m-d' }}" {% if d == day %}selected{% endif %}>{{ d|date:"d.m.Y l" }}</option>{% endfor %}
+</select></form>
+<div class="card">{% for h in hours %}
+<div class="slot"><span>{{ h.hour }}:00 – {{ h.end }}:00</span>
+{% if h.past %}<span class="past">Geçti</span>{% elif h.taken %}<span class="taken">Dolu</span>{% else %}<span class="free">Boş</span>{% endif %}</div>
+{% endfor %}</div>
+{% if can_reserve %}
+<div class="card"><h3>Rezervasyon yap</h3>
+<form method="post" action="{% url 'reserve' %}">{% csrf_token %}
+<input type="hidden" name="room" value="{{ room.pk }}"><input type="hidden" name="date" value="{{ day|date:'Y-m-d' }}">
+<label>Başlangıç saati</label><select name="start_hour">
+{% for h in hours %}{% if not h.taken and not h.past %}<option value="{{ h.hour }}">{{ h.hour }}:00</option>{% endif %}{% endfor %}</select>
+<label>Süre</label><select name="duration"><option value="1">1 saat</option><option value="2">2 saat</option><option value="3">3 saat</option></select>
+<button>Rezerve et</button></form></div>{% endif %}
+{% endblock %}

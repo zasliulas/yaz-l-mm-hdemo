@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h2>Çalışma odaları</h2>
+{% for r in rooms %}<div class="card"><strong>{{ r.name }}</strong> · {{ r.capacity }} kişilik
+<p><a class="btn" href="{% url 'room_detail' r.pk %}">Boş saatler</a></p></div>
+{% empty %}<p>Henüz oda yok.</p>{% endfor %}{% endblock %}

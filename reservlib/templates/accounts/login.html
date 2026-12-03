@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card"><h2>Giriş yap</h2>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Giriş</button></form>
+<p><a href="{% url 'signup' %}">Kayıt ol</a></p></div>{% endblock %}

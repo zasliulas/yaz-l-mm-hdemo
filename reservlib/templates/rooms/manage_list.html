@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h2>Oda yönetimi</h2>
+<a class="btn" href="{% url 'room_create' %}">Yeni oda</a><br><br>
+{% for r in rooms %}<div class="card"><strong>{{ r.name }}</strong> · {{ r.capacity }} kişi · kod: {{ r.code }} {% if not r.is_active %}(pasif){% endif %}
+<p><a class="btn" href="{% url 'room_edit' r.pk %}">Düzenle</a>
+<form class="inline" method="post" action="{% url 'room_delete' r.pk %}">{% csrf_token %}<button class="danger">Sil</button></form></p></div>
+{% endfor %}{% endblock %}

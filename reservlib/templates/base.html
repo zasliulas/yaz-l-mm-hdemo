@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReservLib</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:#f4f5f7;color:#222}
+header{background:#1d3557;color:#fff;padding:.6rem 1rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+header a{color:#fff;text-decoration:none}header form{margin-left:auto}
+main{max-width:720px;margin:auto;padding:1rem}
+.card{background:#fff;border-radius:10px;padding:1rem;margin-bottom:.8rem;box-shadow:0 1px 3px #0002}
+input,select,button{font:inherit;padding:.6rem;width:100%;margin:.25rem 0 .6rem;border:1px solid #bbb;border-radius:8px}
+button,.btn{background:#1d3557;color:#fff;border:0;cursor:pointer;display:inline-block;text-decoration:none;padding:.6rem 1rem;border-radius:8px;width:auto}
+button.danger{background:#b02a37}.msg{padding:.7rem;border-radius:8px;margin-bottom:.6rem}
+.success{background:#d1e7dd}.error{background:#f8d7da}.errorlist{color:#b02a37;padding-left:1rem}
+.slot{display:flex;justify-content:space-between;padding:.5rem;border-bottom:1px solid #eee}
+.taken{color:#b02a37}.free{color:#198754}.past{color:#999}
+form.inline{display:inline}form.inline input{width:6rem;display:inline}
+</style></head><body>
+<header><strong>ReservLib</strong>
+{% if user.is_authenticated %}
+ {% if user.is_library_staff %}<a href="{% url 'staff_dashboard' %}">Doluluk</a><a href="{% url 'room_manage' %}">Odalar</a>
+ {% else %}<a href="{% url 'room_list' %}">Odalar</a><a href="{% url 'my_reservations' %}">Rezervasyonlarım</a>{% endif %}
+ <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Çıkış</button></form>
+{% endif %}</header>
+<main>
+{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main></body></html>

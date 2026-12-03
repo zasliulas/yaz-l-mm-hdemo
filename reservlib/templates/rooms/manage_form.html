@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<h2>{% if room %}Odayı düzenle{% else %}Yeni oda{% endif %}</h2>
+<div class="card"><form method="post">{% csrf_token %}{{ form.as_p }}<button>Kaydet</button></form></div>{% endblock %}
